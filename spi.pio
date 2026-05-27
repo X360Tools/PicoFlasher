@@ -74,7 +74,7 @@ bitloop:
     out pins, 1        side 0x2
     mov x, y           side 0x2
     in pins, 1         side 0x0
-    jmp !osre byteloop  side 0x0
+    jmp !osre byteloop  side 0x0 [31]
 
 public entry_point:                 ; Must set X,Y to n-2 before starting!
     pull ifempty       side 0x1 [1] ; Block with CSn high (minimum 2 cycles)
