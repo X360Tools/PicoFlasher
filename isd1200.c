@@ -152,7 +152,9 @@ void isd1200_flash_read(uint32_t page, uint8_t *buffer)
 
 	uint32_t offset = page * 512;
 
-	*(uint32_t *)&buf[1] = __builtin_bswap32(offset << 8);
+	buf[1] = (offset >> 16) & 0xFF;
+	buf[2] = (offset >> 8) & 0xFF;
+	buf[3] = offset & 0xFF;
 
 	nuvoton_spi_transfer(buf, sizeof(buf));
 
@@ -175,7 +177,9 @@ void isd1200_flash_write(uint32_t page, uint8_t *buffer)
 
 	uint32_t offset = page * 16;
 
-	*(uint32_t *)&buf[1] = __builtin_bswap32(offset << 8);
+	buf[1] = (offset >> 16) & 0xFF;
+	buf[2] = (offset >> 8) & 0xFF;
+	buf[3] = offset & 0xFF;
 
 	memcpy(&buf[4], buffer, 16);
 
