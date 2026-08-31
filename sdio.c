@@ -395,7 +395,7 @@ int __noinline sd_command(uint8_t cmd, uint32_t arg, void *response)
 				crc = crc7_table[crc ^ receive_buf[4]];
 				if ((crc | 1u) != receive_buf[5])
 				{
-					panic("bad crc %02x != %02x\n", crc | 1u, receive_buf[5]);
+					printf("bad crc %02x != %02x\n", crc | 1u, receive_buf[5]);
 					ok = false;
 				}
 
